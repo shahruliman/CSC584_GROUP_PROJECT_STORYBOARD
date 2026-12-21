@@ -52,7 +52,7 @@ Provides real-time campus-wide operational insights for both Committees and Admi
 
 The project is a **NetBeans 8.2 Java Web Application** (Ant). The `web/` folder holds every page, stylesheet, script and image.
 
-> **Current status:** the pages are fully linked and runnable as a front-end prototype. Servlets, JSP and the MySQL database are added in the next stages, so the save, cancel and add buttons are previews only and the login accepts any username and password.
+> **Current status:** the pages are fully linked and runnable as a front-end prototype. Servlets, JSP, and the **Java DB (Apache Derby)** database (`uconnectdb`, user `app`, password `app`) are added in the next stages, so the save, cancel and add buttons are previews only and the login accepts any username and password.
 
 ### Requirements
 
@@ -60,7 +60,8 @@ The project is a **NetBeans 8.2 Java Web Application** (Ant). The `web/` folder 
 | :--- | :--- | :--- |
 | JDK | 8 | NetBeans 8.2 does not work with newer JDKs |
 | NetBeans IDE | 8.2 (Java EE or All bundle) | The Java SE and HTML5 bundles have no web server |
-| Web server | GlassFish 4.1.1 or Apache Tomcat 8.0.x | GlassFish is included with the Java EE bundle; Tomcat 9 and 10 are not supported |
+| Web server | GlassFish 4.1.1 | Included with the NetBeans Java EE bundle |
+| Database | Java DB (Apache Derby) | Built into NetBeans 8.2 / GlassFish (`jdbc:derby://localhost:1527/uconnectdb`, user `app`, password `app`) |
 
 ---
 
