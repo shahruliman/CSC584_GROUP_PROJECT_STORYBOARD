@@ -15,7 +15,8 @@ public class AuthFilter implements Filter {
 
     @Override
     public void init(FilterConfig filterConfig) throws ServletException {
-       
+        
+    }
 
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
@@ -26,20 +27,17 @@ public class AuthFilter implements Filter {
 
         HttpSession session = req.getSession(false);
 
-       
         boolean isLoggedIn = (session != null && session.getAttribute("user") != null);
 
         if (isLoggedIn) {
-           
             chain.doFilter(request, response);
         } else {
-          
             res.sendRedirect(req.getContextPath() + "/student-login.jsp");
         }
     }
 
     @Override
     public void destroy() {
-     
+       
     }
 }
