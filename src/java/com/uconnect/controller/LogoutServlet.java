@@ -14,13 +14,20 @@ public class LogoutServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        HttpSession session = request.getSession(false); // Fetch session object
+        HttpSession session = request.getSession(false);
 
-        if (session != null) { // If session exists
-            session.invalidate(); // Removes all session attributes bound to the session
-            request.setAttribute("errMessage", "You have logged out successfully");
-            RequestDispatcher requestDispatcher = request.getRequestDispatcher("/student-login.jsp");
-            requestDispatcher.forward(request, response);
+        if (session != null) {
+            session.invalidate();
         }
+
+        request.setAttribute("success", "You have logged out successfully.");
+        RequestDispatcher rd = request.getRequestDispatcher("/student-login.jsp");
+        rd.forward(request, response);
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        doGet(request, response);
     }
 }
