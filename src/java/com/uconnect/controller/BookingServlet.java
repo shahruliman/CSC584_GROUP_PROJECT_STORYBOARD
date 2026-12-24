@@ -31,7 +31,7 @@ public class BookingServlet extends HttpServlet {
         }
 
         if (studentIdObj == null) {
-            session.setAttribute("error", "Sesi pelajar tidak sah. Sila log masuk semula.");
+            session.setAttribute("error", "Invalid student session. Please log in again.");
             response.sendRedirect(request.getContextPath() + "/student-login.jsp");
             return;
         }
@@ -45,9 +45,9 @@ public class BookingServlet extends HttpServlet {
                 int registrationId = Integer.parseInt(regIdParam);
                 boolean cancelled = registrationDAO.cancelRegistration(registrationId, studentId);
                 if (cancelled) {
-                    session.setAttribute("success", "Tempahan berjaya dibatalkan.");
+                    session.setAttribute("success", "Ticket cancelled successfully.");
                 } else {
-                    session.setAttribute("error", "Gagal membatalkan tempahan.");
+                    session.setAttribute("error", "Failed to cancel ticket.");
                 }
             }
             response.sendRedirect(request.getContextPath() + "/student/my-tickets");
@@ -62,22 +62,22 @@ public class BookingServlet extends HttpServlet {
 
             switch (result) {
                 case "BOOKED":
-                    session.setAttribute("success", "Tempahan berjaya disahkan! Semak tiket anda di My Tickets.");
+                    session.setAttribute("success", "Booking confirmed! Check your pass in My Tickets.");
                     break;
                 case "WAITLIST":
-                    session.setAttribute("success", "Event penuh. Anda telah dimasukkan ke dalam senarai menunggu (Waitlist).");
+                    session.setAttribute("success", "Event is full. You have been added to the waitlist.");
                     break;
                 case "FULL":
-                    session.setAttribute("error", "Maaf, event ini telah penuh dan tiada waitlist.");
+                    session.setAttribute("error", "Sorry, this event is full and waitlist is disabled.");
                     break;
                 case "ALREADY_REGISTERED":
-                    session.setAttribute("error", "Anda sudah pun menempah event ini.");
+                    session.setAttribute("error", "You have already booked a ticket for this event.");
                     break;
                 case "ALREADY_WAITLISTED":
-                    session.setAttribute("error", "Anda sudah berada dalam waitlist bagi event ini.");
+                    session.setAttribute("error", "You are already on the waitlist for this event.");
                     break;
                 default:
-                    session.setAttribute("error", "Ralat semasa memproses tempahan. Sila cuba lagi.");
+                    session.setAttribute("error", "An error occurred while processing your booking. Please try again.");
                     break;
             }
         }

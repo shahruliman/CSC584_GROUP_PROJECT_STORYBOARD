@@ -46,9 +46,9 @@ public class LoginServlet extends HttpServlet {
                 return;
             }
 
-            // 3. Check in STUDENT table (boleh login guna username/student_no ATAU email)
+            // 3. Check in STUDENT table (login via student_no or email)
             if (checkStudent(conn, loginId, hashedPassword, request)) {
-                request.getRequestDispatcher("/WEB-INF/jsp/student/homepage.jsp").forward(request, response);
+                response.sendRedirect(request.getContextPath() + "/student/home");
                 return;
             }
 

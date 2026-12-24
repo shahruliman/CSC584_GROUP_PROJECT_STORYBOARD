@@ -1,142 +1,145 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
+<%@taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>U CONNECT - Events</title>
-  <link rel="stylesheet" href="../css/event.css">
+  
+
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/event.css">
 </head>
 <body>
 
-  <!-- Sticky Glass Navbar -->
-  <header class="nav">
-    <div class="nav-brand">
-      <a href="#">U CONNECT</a>
-    </div>
-    <ul class="nav-links">
-      <li><a href="homepage.html">Home</a></li>
-      <li><a href="event.html">Events</a></li>
-      <li><a href="myticket.html">My Ticket</a></li>
-    </ul>
+ 
+  <%@include file="/WEB-INF/jsp/includes/student-nav.jspf"%>
 
-    <div class="nav-logout">
-         <a href="../index.html" class="btn-logout">Logout</a>
-    </div>
-  </header>
-
-  <!-- Main Events Container -->
   <main class="events-container">
-    
-    <!-- Page Header & Counter -->
+
+    <!-- Dynamic event counter using JSTL fn:length -->
     <h1>Events</h1>
-    <p>6 events found</p>
+    <p id="eventCounter">${fn:length(events)} events found</p>
+
+    <!-- Flash Banners (shown after booking/waitlisting, then removed from session) -->
+    <c:if test="${not empty sessionScope.success}">
+      <div style="padding: 14px 20px; margin-bottom: 24px; border-radius: 12px; background: #dcfce7; color: #166534; font-weight: 700;">
+        <c:out value="${sessionScope.success}"/>
+      </div>
+      <c:remove var="success" scope="session"/>
+    </c:if>
+    <c:if test="${not empty sessionScope.error}">
+      <div style="padding: 14px 20px; margin-bottom: 24px; border-radius: 12px; background: #fee2e2; color: #991b1b; font-weight: 700;">
+        <c:out value="${sessionScope.error}"/>
+      </div>
+      <c:remove var="error" scope="session"/>
+    </c:if>
 
     <!-- Search & Filter Bar -->
     <div class="search-filter-bar">
-      <input type="text" placeholder="Search by title, club or venue">
-      
-      <select>
-        <option value="all">All clubs</option>
-        <option value="cs-club">Computer Science Club</option>
-        <option value="robotic">Robotics Club</option>
-        <option value="ai-society">AI Society</option>
-        <option value="cyber">Cybersecurity Club</option>
-        <option value="design">Design Society</option>
+      <input type="text" id="searchInput" placeholder="Search by title, club or venue">
+
+      <select id="clubFilter">
+        <option value="">All clubs</option>
       </select>
 
-      <button type="button" class="btn-search">Search</button>
-      <button type="button" class="btn-reset">Reset</button>
+      <button type="button" class="btn-search" onclick="filterEvents()">Search</button>
+      <button type="button" class="btn-reset" onclick="resetFilter()">Reset</button>
     </div>
 
-    <!-- All cards here -->
-    <div class="events-list">
+    <%-- Event Cards Loop --%>
+    <div class="events-list" id="eventsList">
+      <c:choose>
+        <c:when test="${not empty events}">
+          <c:forEach var="ev" items="${events}">
+            <a href="${pageContext.request.contextPath}/student/event-detail?id=${ev.eventId}"
+               class="ticket-card"
+               data-title="${fn:toLowerCase(ev.title)}"
+               data-club="${fn:escapeXml(ev.clubName)}"
+               data-venue="${fn:toLowerCase(ev.venueName)}">
+              <div>
+                <span class="ticket-badge">
+                  <c:out value="${not empty ev.clubName ? ev.clubName : ev.status}"/>
+                </span>
+                <h3 class="ticket-title"><c:out value="${ev.title}"/></h3>
+              </div>
 
-      <!-- Card 1 -->
-      <a href="event-detail.html" class="ticket-card">
-        <div>
-          <span class="ticket-badge">Computer Science Club</span>
-          <h3 class="ticket-title">Hackathon: Code for Campus</h3>
-        </div>
-        <div class="ticket-details">
-          <p class="ticket-datetime">Sat, 7 Nov 2026 at 08:30</p>
-          <p class="ticket-venue">Computer Lab 1</p>
-          <p class="ticket-seats">12 seats left CLICKABLE</p>
-        </div>
-      </a>
-
-      <!-- Card 2 -->
-      <a href="event-details.jsp?id=2" class="ticket-card">
-        <div>
-          <span class="ticket-badge">AI Society</span>
-          <h3 class="ticket-title">AI Society Workshop: Intro to Machine Learning</h3>
-        </div>
-        <div class="ticket-details">
-          <p class="ticket-datetime">Wed, 11 Nov 2026 at 14:00</p>
-          <p class="ticket-venue">Lecture Hall 3</p>
-          <p class="ticket-seats">12 seats left</p>
-        </div>
-      </a>
-
-      <!-- Card 3 -->
-      <a href="event-details.jsp?id=3" class="ticket-card">
-        <div>
-          <span class="ticket-badge">Robotics Club</span>
-          <h3 class="ticket-title">Robotics Club: Autonomous Rover Build</h3>
-        </div>
-        <div class="ticket-details">
-          <p class="ticket-datetime">Fri, 13 Nov 2026 at 10:00</p>
-          <p class="ticket-venue">Maker Space Lab</p>
-          <p class="ticket-seats">12 seats left</p>
-        </div>
-      </a>
-
-      <!-- Card 4 -->
-      <a href="event-details.jsp?id=4" class="ticket-card">
-        <div>
-          <span class="ticket-badge">Computer Science Club</span>
-          <h3 class="ticket-title">Web Dev Bootcamp: Full-Stack JSP & Servlets</h3>
-        </div>
-        <div class="ticket-details">
-          <p class="ticket-datetime">Tue, 17 Nov 2026 at 15:30</p>
-          <p class="ticket-venue">Computer Lab 2</p>
-          <p class="ticket-seats">12 seats left</p>
-        </div>
-      </a>
-
-      <!-- Card 5 -->
-      <a href="event-details.jsp?id=5" class="ticket-card">
-        <div>
-          <span class="ticket-badge">Cybersecurity Club</span>
-          <h3 class="ticket-title">Cybersecurity CTF Capture the Flag Challenge</h3>
-        </div>
-        <div class="ticket-details">
-          <p class="ticket-datetime">Sat, 21 Nov 2026 at 09:00</p>
-          <p class="ticket-venue">Auditorium A</p>
-          <p class="ticket-seats">12 seats left</p>
-        </div>
-      </a>
-
-      <!-- Card 6 -->
-      <a href="event-details.jsp?id=6" class="ticket-card">
-        <div>
-          <span class="ticket-badge">Design Society</span>
-          <h3 class="ticket-title">UI/UX Design Masterclass: Figma to Code</h3>
-        </div>
-        <div class="ticket-details">
-          <p class="ticket-datetime">Thu, 26 Nov 2026 at 16:00</p>
-          <p class="ticket-venue">Multimedia Studio</p>
-          <p class="ticket-seats">12 seats left</p>
-        </div>
-      </a>
-
+              <div class="ticket-details">
+                <p class="ticket-datetime">
+                  <fmt:formatDate value="${ev.eventStart}" pattern="EEE, d MMM yyyy 'at' HH:mm"/>
+                </p>
+                <p class="ticket-venue">
+                  <c:out value="${not empty ev.venueName ? ev.venueName : 'Campus Venue'}"/>
+                </p>
+                <p class="ticket-seats">
+                  <c:choose>
+                    <c:when test="${ev.seatsAvailable > 0}">
+                      ${ev.seatsAvailable} seats left
+                    </c:when>
+                    <c:otherwise>
+                      Full (Waitlist)
+                    </c:otherwise>
+                  </c:choose>
+                </p>
+              </div>
+            </a>
+          </c:forEach>
+        </c:when>
+        <c:otherwise>
+          <p>No events available right now.</p>
+        </c:otherwise>
+      </c:choose>
     </div>
 
   </main>
 
-  <!-- Footer -->
   <footer id="contact" class="footer">
     <div class="container"><small>&copy; 2026 U CONNECT. All rights reserved.</small></div>
   </footer>
+
+  <!-- Client-side Search & Club Filter -->
+  <script>
+    (function () {
+      var cards = document.querySelectorAll('#eventsList .ticket-card');
+      var select = document.getElementById('clubFilter');
+      var clubs = {};
+      for (var i = 0; i < cards.length; i++) {
+        var c = cards[i].getAttribute('data-club');
+        if (c && !clubs[c]) {
+          clubs[c] = true;
+          var opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = c;
+          select.appendChild(opt);
+        }
+      }
+    })();
+
+    function filterEvents() {
+      var q = document.getElementById('searchInput').value.toLowerCase().trim();
+      var club = document.getElementById('clubFilter').value;
+      var cards = document.querySelectorAll('#eventsList .ticket-card');
+      var visible = 0;
+      for (var i = 0; i < cards.length; i++) {
+        var matchText = !q
+          || (cards[i].getAttribute('data-title') || '').indexOf(q) !== -1
+          || (cards[i].getAttribute('data-club') || '').toLowerCase().indexOf(q) !== -1
+          || (cards[i].getAttribute('data-venue') || '').indexOf(q) !== -1;
+        var matchClub = !club || cards[i].getAttribute('data-club') === club;
+        cards[i].style.display = (matchText && matchClub) ? '' : 'none';
+        if (matchText && matchClub) visible++;
+      }
+      document.getElementById('eventCounter').textContent = visible + ' events found';
+    }
+
+    function resetFilter() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clubFilter').value = '';
+      filterEvents();
+    }
+  </script>
 
 </body>
 </html>

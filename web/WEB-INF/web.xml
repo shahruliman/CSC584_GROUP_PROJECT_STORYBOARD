@@ -57,10 +57,12 @@
     <servlet-mapping>
         <servlet-name>StudentHomeServlet</servlet-name>
         <url-pattern>/StudentHomeServlet</url-pattern>
+        <url-pattern>/student/home</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
         <servlet-name>EventServlet</servlet-name>
         <url-pattern>/student/events</url-pattern>
+        <url-pattern>/student/event-detail</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
         <servlet-name>BookingServlet</servlet-name>
@@ -69,6 +71,8 @@
     <servlet-mapping>
         <servlet-name>MyTicketServlet</servlet-name>
         <url-pattern>/student/my-tickets</url-pattern>
+         <url-pattern>/student/tickets</url-pattern>
+           <url-pattern>/student/ticket-detail</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>30</session-timeout>

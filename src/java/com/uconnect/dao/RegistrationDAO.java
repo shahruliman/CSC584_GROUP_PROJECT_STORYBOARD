@@ -8,7 +8,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.UUID;
 
-public class RegistrationDao {
+public class RegistrationDAO {
 
     public String bookEvent(int eventId, int studentId) {
         Connection conn = null;
