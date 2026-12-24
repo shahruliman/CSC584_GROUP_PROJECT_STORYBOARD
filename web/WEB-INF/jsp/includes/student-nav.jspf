@@ -1,0 +1,17 @@
+<%@page pageEncoding="UTF-8"%>
+<!-- Sticky Glass Navbar -->
+<header class="nav">
+    <div class="nav-brand">
+        <a href="${pageContext.request.contextPath}/student/home">U CONNECT</a>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="${pageContext.request.contextPath}/student/home">Home</a></li>
+        <li><a href="${pageContext.request.contextPath}/student/events">Events</a></li>
+        <li><a href="${pageContext.request.contextPath}/student/tickets">My Ticket</a></li>
+    </ul>
+
+    <div class="nav-logout">
+        <a href="${pageContext.request.contextPath}/logout" class="btn-logout">Logout</a>
+    </div>
+</header>
